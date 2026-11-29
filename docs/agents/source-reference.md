@@ -8,6 +8,7 @@ Generated excerpts from reviewed source. Read [API contracts](api.md) for state 
 
 ```kotlin
 package com.apexfission.android.ui.common
+import com.apexfission.android.ui.codeverification.R
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
