@@ -3,6 +3,7 @@ repository: lambdawalker/android.ui.common
 title: UI Common
 tooling_ref: 1da53392b262c7c3129d2bd645dfd7b34ead81e1
 modules:
+  ui-common: UI Common (historical monolithic releases)
   ui-demo-common: UI Demo Common
   ui-code-verification: UI Code Verification
 sources:
