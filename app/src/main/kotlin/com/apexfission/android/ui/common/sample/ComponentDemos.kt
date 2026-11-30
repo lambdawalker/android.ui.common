@@ -19,69 +19,79 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.apexfission.android.ui.common.*
 
-internal enum class ComponentDemo(@param:StringRes val title: Int, @param:StringRes val description: Int) {
-    Verification(R.string.verification, R.string.verification_demo_description),
-    CodeInput(R.string.code_input_demo, R.string.code_input_demo_description),
-    Action(R.string.action_title, R.string.action_body),
-    Content(R.string.content_demo, R.string.content_body),
-    Recipient(R.string.recipient_demo, R.string.recipient_demo_description),
-    EmptyState(R.string.empty_demo, R.string.empty_body),
+internal enum class DemoModule(@param:StringRes val title: Int, @param:StringRes val description: Int) {
+    CodeVerification(R.string.code_verification_demos, R.string.code_verification_module_description),
+    DemoCommon(R.string.demo_common_demos, R.string.demo_common_module_description);
+
+    val demos: List<ComponentDemo> get() = ComponentDemo.entries.filter { it.module == this }
+}
+
+internal enum class ComponentDemo(val module: DemoModule, @param:StringRes val title: Int, @param:StringRes val description: Int) {
+    Verification(DemoModule.CodeVerification, R.string.states_demo, R.string.verification_demo_description),
+    CodeInput(DemoModule.CodeVerification, R.string.simple_entry_demo, R.string.code_input_demo_description),
+    Action(DemoModule.DemoCommon, R.string.action_title, R.string.action_body),
+    Content(DemoModule.DemoCommon, R.string.content_demo, R.string.content_body),
+    Recipient(DemoModule.CodeVerification, R.string.recipient_demo, R.string.recipient_demo_description),
+    EmptyState(DemoModule.DemoCommon, R.string.empty_demo, R.string.empty_body),
 }
 
 /** Navigation and example state belong to the unpublished sample, never the library. */
 @Composable
 internal fun ComponentDemoApp(onOpenSettings: () -> Unit) {
-    var component by rememberSaveable { mutableStateOf<ComponentDemo?>(null) }
+    var module by rememberSaveable { mutableStateOf<DemoModule?>(null) }
     var selected by rememberSaveable { mutableStateOf<ComponentDemo?>(null) }
     val catalogState = rememberSaveableStateHolder()
-    BackHandler(enabled = component != null) { if (selected != null) selected = null else component = null }
+    BackHandler(enabled = module != null) { if (selected != null) selected = null else module = null }
     val demo = selected
-    if (component == null) {
+    if (module == null) {
         catalogState.SaveableStateProvider("catalog") {
-            ComponentCatalog(onOpenDemo = { component = it }, onOpenSettings = onOpenSettings)
+            ComponentCatalog(onOpenModule = { module = it }, onOpenSettings = onOpenSettings)
         }
     } else if (demo == null) {
-        catalogState.SaveableStateProvider("demos-${component!!.name}") {
-            ComponentDemoList(component!!, onOpenDemo = { selected = component },
-                onBack = { component = null }, onOpenSettings = onOpenSettings)
+        catalogState.SaveableStateProvider("demos-${module!!.name}") {
+            ModuleDemoList(module!!, onOpenDemo = { selected = it },
+                onBack = { module = null })
         }
     } else key(demo) {
-        ComponentDemoScreen(demo, onBack = { selected = null }, onOpenSettings = onOpenSettings)
+        ComponentDemoScreen(demo, onBack = { selected = null })
     }
 }
 
 @Composable
-internal fun ComponentCatalog(onOpenDemo: (ComponentDemo) -> Unit = {}, onOpenSettings: () -> Unit = {}) {
+internal fun ComponentCatalog(onOpenModule: (DemoModule) -> Unit = {}, onOpenSettings: () -> Unit = {}) {
     CatalogScreen(title = stringResource(R.string.app_name), description = stringResource(R.string.catalog_description),
         headerActions = { DemoHeaderActions(onOpenSettings) }) {
-        items(ComponentDemo.entries, key = { it.name }) { demo ->
-            Card(onClick = { onOpenDemo(demo) }, modifier = Modifier.fillMaxWidth(),
-                shape = MaterialTheme.shapes.medium,
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
-                Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text(stringResource(demo.title), style = MaterialTheme.typography.titleMedium)
-                        Text(stringResource(demo.description), style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                    Icon(painterResource(R.drawable.demo_chevron), contentDescription = null,
-                        modifier = Modifier.size(24.dp), tint = MaterialTheme.colorScheme.primary)
-                }
-            }
+        items(DemoModule.entries, key = { it.name }) { module ->
+            DemoCatalogCard(module.title, module.description, onClick = { onOpenModule(module) })
         }
     }
 }
 
-/** Every component owns its demo catalog; add scenarios here as components grow. */
+/** One catalog per library module; related examples are siblings, not separate launcher entries. */
 @Composable
-internal fun ComponentDemoList(component: ComponentDemo, onOpenDemo: () -> Unit = {},
-    onBack: () -> Unit = {}, onOpenSettings: () -> Unit = {}) {
-    DemoSectionScreen(title = stringResource(component.title), onBack = onBack,
-        backLabel = R.string.back_to_components) {
-        item {
-            ActionCard(stringResource(R.string.interactive_demo), stringResource(component.description),
-                stringResource(R.string.open), onOpenDemo)
+internal fun ModuleDemoList(module: DemoModule, onOpenDemo: (ComponentDemo) -> Unit = {},
+    onBack: () -> Unit = {}) {
+    DemoSectionScreen(title = stringResource(module.title), onBack = onBack,
+        backLabel = R.string.back_to_modules) {
+        items(module.demos, key = { it.name }) { demo ->
+            DemoCatalogCard(demo.title, demo.description, onClick = { onOpenDemo(demo) })
+        }
+    }
+}
+
+@Composable
+private fun DemoCatalogCard(@StringRes title: Int, @StringRes description: Int, onClick: () -> Unit) {
+    Card(onClick = onClick, modifier = Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
+        Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(stringResource(title), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(description), style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Icon(painterResource(R.drawable.demo_chevron), contentDescription = null,
+                modifier = Modifier.size(24.dp), tint = MaterialTheme.colorScheme.primary)
         }
     }
 }
@@ -124,7 +134,7 @@ private fun DemoSectionScreen(title: String, onBack: () -> Unit,
 
 /** Each screen is an offline, caller-owned example with a fresh state when reopened. */
 @Composable
-internal fun ComponentDemoScreen(demo: ComponentDemo, onBack: () -> Unit = {}, onOpenSettings: () -> Unit = {}) {
+internal fun ComponentDemoScreen(demo: ComponentDemo, onBack: () -> Unit = {}) {
     var code by rememberSaveable { mutableStateOf("") }
     var mode by rememberSaveable { mutableIntStateOf(0) }
     var clicked by rememberSaveable { mutableStateOf(false) }

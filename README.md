@@ -23,8 +23,8 @@ it is not available in the confirmed 0.1.0 artifact. The original card signature
 
 These are synthetic rendered documentation illustrations, not accepted regression baselines.
 See [capture provenance](docs/screenshots/documentation.json). The sample also exposes **App settings**
-above the demo list to open Android application details for its installed package. Choose a list
-item to open its own offline example, then use **Back to demos** or system Back to return.
+above the module cards to open Android application details for its installed package. Choose a module,
+then a demo from its list. Header and system Back return one level at a time.
 See [the demo guide](docs/agents/recipes.md#sample-demo-list) for the available examples.
 
 Start with [quickstart](docs/agents/quickstart.md), [API contracts](docs/agents/api.md),
