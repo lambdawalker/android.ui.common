@@ -18,7 +18,7 @@ Install the unpublished `:app` module with `./gradlew :app:installDebug` and lau
 The launcher has one card per module and **App settings** only on this main page.
 **Code verification demos** opens States demo, Simple entry demo and Recipient summary.
 **Demo Common demos** opens Action card, Content and headings, and Empty state.
-Selecting a demo opens it directly. Header and system Back return one level at a time,
+Use the Open button on each card to enter a module or launch a demo. Header and system Back return one level at a time,
 preserving each list's scroll position. Subpages have a Back app bar; verification state
 controls remain fixed at the bottom of the States demo.
 

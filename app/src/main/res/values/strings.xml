@@ -47,4 +47,5 @@
     <string name="states_demo">States demo</string>
     <string name="simple_entry_demo">Simple entry demo</string>
     <string name="back_to_modules">Back to modules</string>
+    <string name="open_catalog_entry">Open %1$s</string>
 </resources>

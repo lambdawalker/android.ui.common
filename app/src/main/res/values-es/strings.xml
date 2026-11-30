@@ -47,4 +47,5 @@
     <string name="states_demo">Demo de estados</string>
     <string name="simple_entry_demo">Demo de entrada simple</string>
     <string name="back_to_modules">Volver a los módulos</string>
+    <string name="open_catalog_entry">Abrir %1$s</string>
 </resources>

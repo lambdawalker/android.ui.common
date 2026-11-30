@@ -7,32 +7,51 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Article
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Dialpad
+import androidx.compose.material.icons.filled.Inbox
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.TouchApp
+import androidx.compose.material.icons.filled.VerifiedUser
+import androidx.compose.material.icons.filled.Widgets
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.apexfission.android.ui.common.*
 
-internal enum class DemoModule(@param:StringRes val title: Int, @param:StringRes val description: Int) {
-    CodeVerification(R.string.code_verification_demos, R.string.code_verification_module_description),
-    DemoCommon(R.string.demo_common_demos, R.string.demo_common_module_description);
+internal enum class DemoModule(
+    @param:StringRes val title: Int,
+    @param:StringRes val description: Int,
+    val icon: ImageVector,
+) {
+    CodeVerification(R.string.code_verification_demos, R.string.code_verification_module_description, Icons.Default.VerifiedUser),
+    DemoCommon(R.string.demo_common_demos, R.string.demo_common_module_description, Icons.Default.Widgets);
 
     val demos: List<ComponentDemo> get() = ComponentDemo.entries.filter { it.module == this }
 }
 
-internal enum class ComponentDemo(val module: DemoModule, @param:StringRes val title: Int, @param:StringRes val description: Int) {
-    Verification(DemoModule.CodeVerification, R.string.states_demo, R.string.verification_demo_description),
-    CodeInput(DemoModule.CodeVerification, R.string.simple_entry_demo, R.string.code_input_demo_description),
-    Action(DemoModule.DemoCommon, R.string.action_title, R.string.action_body),
-    Content(DemoModule.DemoCommon, R.string.content_demo, R.string.content_body),
-    Recipient(DemoModule.CodeVerification, R.string.recipient_demo, R.string.recipient_demo_description),
-    EmptyState(DemoModule.DemoCommon, R.string.empty_demo, R.string.empty_body),
+internal enum class ComponentDemo(
+    val module: DemoModule,
+    @param:StringRes val title: Int,
+    @param:StringRes val description: Int,
+    val icon: ImageVector,
+) {
+    Verification(DemoModule.CodeVerification, R.string.states_demo, R.string.verification_demo_description, Icons.Default.CheckCircle),
+    CodeInput(DemoModule.CodeVerification, R.string.simple_entry_demo, R.string.code_input_demo_description, Icons.Default.Dialpad),
+    Action(DemoModule.DemoCommon, R.string.action_title, R.string.action_body, Icons.Default.TouchApp),
+    Content(DemoModule.DemoCommon, R.string.content_demo, R.string.content_body, Icons.Default.Article),
+    Recipient(DemoModule.CodeVerification, R.string.recipient_demo, R.string.recipient_demo_description, Icons.Default.Person),
+    EmptyState(DemoModule.DemoCommon, R.string.empty_demo, R.string.empty_body, Icons.Default.Inbox),
 }
 
 /** Navigation and example state belong to the unpublished sample, never the library. */
@@ -62,7 +81,7 @@ internal fun ComponentCatalog(onOpenModule: (DemoModule) -> Unit = {}, onOpenSet
     CatalogScreen(title = stringResource(R.string.app_name), description = stringResource(R.string.catalog_description),
         headerActions = { DemoHeaderActions(onOpenSettings) }) {
         items(DemoModule.entries, key = { it.name }) { module ->
-            DemoCatalogCard(module.title, module.description, onClick = { onOpenModule(module) })
+            DemoCatalogCard(module.title, module.description, module.icon, onClick = { onOpenModule(module) })
         }
     }
 }
@@ -74,26 +93,26 @@ internal fun ModuleDemoList(module: DemoModule, onOpenDemo: (ComponentDemo) -> U
     DemoSectionScreen(title = stringResource(module.title), onBack = onBack,
         backLabel = R.string.back_to_modules) {
         items(module.demos, key = { it.name }) { demo ->
-            DemoCatalogCard(demo.title, demo.description, onClick = { onOpenDemo(demo) })
+            DemoCatalogCard(demo.title, demo.description, demo.icon, onClick = { onOpenDemo(demo) })
         }
     }
 }
 
 @Composable
-private fun DemoCatalogCard(@StringRes title: Int, @StringRes description: Int, onClick: () -> Unit) {
-    Card(onClick = onClick, modifier = Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
-        Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(stringResource(title), style = MaterialTheme.typography.titleMedium)
-                Text(stringResource(description), style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-            Icon(painterResource(R.drawable.demo_chevron), contentDescription = null,
-                modifier = Modifier.size(24.dp), tint = MaterialTheme.colorScheme.primary)
-        }
-    }
+private fun DemoCatalogCard(
+    @StringRes title: Int,
+    @StringRes description: Int,
+    icon: ImageVector,
+    onClick: () -> Unit,
+) {
+    val titleText = stringResource(title)
+    ActionCard(
+        title = titleText,
+        description = stringResource(description),
+        actionLabel = stringResource(R.string.open_catalog_entry, titleText),
+        onClick = onClick,
+        icon = icon,
+    )
 }
 
 @Composable

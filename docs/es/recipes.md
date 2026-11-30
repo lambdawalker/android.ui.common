@@ -12,7 +12,7 @@ Instala el módulo no publicable `:app` con `./gradlew :app:installDebug` y abre
 La pantalla inicial tiene una tarjeta por módulo y **Ajustes de la aplicación** solo en esta página.
 **Demos de verificación de código** abre Demo de estados, Demo de entrada simple y Resumen del destinatario.
 **Demos de Demo Common** abre Tarjeta de acción, Contenido y encabezados, y Estado vacío.
-Elegir una demo abre el ejemplo directamente. Atrás de la cabecera y del sistema regresan un nivel
+Pulsa el botón Abrir de cada tarjeta para entrar en un módulo o iniciar una demo. Atrás de la cabecera y del sistema regresan un nivel
 cada vez y conservan la posición de cada lista. Las subpáginas tienen una barra con Atrás;
 los controles de estado permanecen fijos abajo en Demo de estados.
 
