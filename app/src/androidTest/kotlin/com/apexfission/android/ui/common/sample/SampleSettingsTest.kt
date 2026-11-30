@@ -66,8 +66,7 @@ class SampleSettingsTest {
             compose.onNodeWithContentDescription(compose.activity.getString(R.string.back_to_demos)).performClick()
             compose.onNodeWithContentDescription(compose.activity.getString(R.string.back_to_demos)).assertDoesNotExist()
             compose.onNodeWithContentDescription(compose.activity.getString(R.string.back_to_modules)).performClick()
-            // The list retains its position, including the final item below the initial viewport.
-            compose.onNodeWithText(compose.activity.getString(demo.module.title)).assertIsDisplayed()
+            compose.onNodeWithText(catalogActionLabel(demo.module.title)).assertIsDisplayed()
         }
     }
 
@@ -86,14 +85,14 @@ class SampleSettingsTest {
         closeSoftKeyboard()
         pressBack()
         compose.onNodeWithContentDescription(compose.activity.getString(R.string.back_to_demos)).assertDoesNotExist()
-        compose.onNodeWithText(compose.activity.getString(ComponentDemo.Verification.title)).performClick()
+        openCatalogEntry(ComponentDemo.Verification.title)
         field.performScrollTo().assertTextEquals("")
     }
 
     @Test fun launcherGroupsExamplesByModuleAndSystemBackReturnsOneLevel() {
         compose.onNodeWithText(compose.activity.getString(R.string.states_demo)).assertDoesNotExist()
         compose.onNodeWithText(compose.activity.getString(R.string.simple_entry_demo)).assertDoesNotExist()
-        compose.onNodeWithText(compose.activity.getString(DemoModule.CodeVerification.title)).performClick()
+        openCatalogEntry(DemoModule.CodeVerification.title)
         for (demo in DemoModule.CodeVerification.demos) {
             scrollTo(hasText(compose.activity.getString(demo.title)))
             compose.onNodeWithText(compose.activity.getString(demo.title)).assertIsDisplayed()
@@ -101,22 +100,27 @@ class SampleSettingsTest {
         compose.onNodeWithText(compose.activity.getString(ComponentDemo.Action.title)).assertDoesNotExist()
         pressBack()
         compose.onNodeWithText(compose.activity.getString(R.string.app_settings)).assertIsDisplayed()
-        compose.onNodeWithText(compose.activity.getString(DemoModule.DemoCommon.title)).performScrollTo().performClick()
+        openCatalogEntry(DemoModule.DemoCommon.title)
         compose.onNodeWithText(compose.activity.getString(ComponentDemo.Action.title)).assertIsDisplayed()
         compose.onNodeWithText(compose.activity.getString(R.string.states_demo)).assertDoesNotExist()
     }
 
     private fun openDemo(demo: ComponentDemo) {
-        val moduleTitle = compose.activity.getString(demo.module.title)
-        scrollTo(hasText(moduleTitle))
-        compose.onNodeWithText(moduleTitle).performClick()
+        openCatalogEntry(demo.module.title)
         compose.activityRule.scenario.recreate()
         compose.onNodeWithContentDescription(compose.activity.getString(R.string.back_to_modules)).assertIsDisplayed()
         compose.onNodeWithText(compose.activity.getString(R.string.app_settings)).assertDoesNotExist()
-        val title = compose.activity.getString(demo.title)
-        scrollTo(hasText(title))
-        compose.onNodeWithText(title).performClick()
+        openCatalogEntry(demo.title)
     }
+
+    private fun openCatalogEntry(title: Int) {
+        val button = hasText(catalogActionLabel(title)) and hasClickAction()
+        scrollTo(button)
+        compose.onNode(button).assertIsDisplayed().performClick()
+    }
+
+    private fun catalogActionLabel(title: Int): String =
+        compose.activity.getString(R.string.open_catalog_entry, compose.activity.getString(title))
 
     private fun scrollTo(matcher: SemanticsMatcher) {
         compose.onNode(hasScrollToIndexAction()).performScrollToNode(matcher)
