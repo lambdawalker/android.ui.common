@@ -4,7 +4,7 @@
     <string name="explanation">Confirm access to this email address to continue.</string>
     <string name="recipient_status">Sample recipient</string>
     <string name="app_name">UI Common</string>
-    <string name="catalog_description">Choose an offline component demo.</string>
+    <string name="catalog_description">Choose a module to explore its offline demos.</string>
     <string name="verification">Code verification</string>
     <string name="instructions">Enter any six digits. Verify shows a sample error.</string>
     <string name="code_label">Confirmation code</string>
@@ -40,4 +40,11 @@
     <string name="component_demos">Component demos</string>
     <string name="back_to_components">Back to components</string>
     <string name="interactive_demo">Interactive example</string>
+    <string name="code_verification_demos">Code verification demos</string>
+    <string name="demo_common_demos">Demo Common demos</string>
+    <string name="code_verification_module_description">Verification states, simple code entry and recipient summaries.</string>
+    <string name="demo_common_module_description">Cards, headings, empty states and catalog layouts.</string>
+    <string name="states_demo">States demo</string>
+    <string name="simple_entry_demo">Simple entry demo</string>
+    <string name="back_to_modules">Back to modules</string>
 </resources>

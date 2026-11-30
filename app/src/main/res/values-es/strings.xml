@@ -4,7 +4,7 @@
     <string name="explanation">Confirma el acceso a esta dirección de correo para continuar.</string>
     <string name="recipient_status">Destinatario de ejemplo</string>
     <string name="app_name">UI Common</string>
-    <string name="catalog_description">Elige una demostración sin conexión.</string>
+    <string name="catalog_description">Elige un módulo para explorar sus demostraciones sin conexión.</string>
     <string name="verification">Verificación de código</string>
     <string name="instructions">Introduce seis dígitos. Verificar muestra un error de ejemplo.</string>
     <string name="code_label">Código de confirmación</string>
@@ -40,4 +40,11 @@
     <string name="component_demos">Demostraciones del componente</string>
     <string name="back_to_components">Volver a componentes</string>
     <string name="interactive_demo">Ejemplo interactivo</string>
+    <string name="code_verification_demos">Demos de verificación de código</string>
+    <string name="demo_common_demos">Demos de Demo Common</string>
+    <string name="code_verification_module_description">Estados de verificación, entrada simple de código y resúmenes del destinatario.</string>
+    <string name="demo_common_module_description">Tarjetas, encabezados, estados vacíos y diseños de catálogo.</string>
+    <string name="states_demo">Demo de estados</string>
+    <string name="simple_entry_demo">Demo de entrada simple</string>
+    <string name="back_to_modules">Volver a los módulos</string>
 </resources>

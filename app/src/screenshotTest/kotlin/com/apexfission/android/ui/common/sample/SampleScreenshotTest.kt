@@ -53,3 +53,17 @@ fun RecipientDemoScreenshots() { SampleTheme { ComponentDemoScreen(ComponentDemo
 @Preview(name = "emptystate-spanish-large", widthDp = 320, heightDp = 900, locale = "es", fontScale = 1.5f)
 @Composable
 fun EmptyStateDemoScreenshots() { SampleTheme { ComponentDemoScreen(ComponentDemo.EmptyState) } }
+
+@PreviewTest
+@Preview(name = "verification-module-light", widthDp = 393, heightDp = 900)
+@Preview(name = "verification-module-dark", widthDp = 393, heightDp = 900, uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Preview(name = "verification-module-spanish-large", widthDp = 320, heightDp = 900, locale = "es", fontScale = 1.5f)
+@Composable
+fun CodeVerificationModuleScreenshots() { SampleTheme { ModuleDemoList(DemoModule.CodeVerification) } }
+
+@PreviewTest
+@Preview(name = "demo-common-module-light", widthDp = 393, heightDp = 900)
+@Preview(name = "demo-common-module-dark", widthDp = 393, heightDp = 900, uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Preview(name = "demo-common-module-spanish-large", widthDp = 320, heightDp = 900, locale = "es", fontScale = 1.5f)
+@Composable
+fun DemoCommonModuleScreenshots() { SampleTheme { ModuleDemoList(DemoModule.DemoCommon) } }

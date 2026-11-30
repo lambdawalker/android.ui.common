@@ -9,20 +9,23 @@ En Auth, conserva Verificar y Reenviar en el marco existente. CodeVerificationCa
 ## Lista de demostraciones del ejemplo
 
 Instala el módulo no publicable `:app` con `./gradlew :app:installDebug` y abre **UI Common**.
-La pantalla inicial muestra una lista desplazable con **Ajustes de la aplicación** encima de las
-entradas. Toda la fila es pulsable y abre un ejemplo independiente; **Volver a las demostraciones**
-y Atrás del sistema regresan a la posición anterior de la lista. Cada ejemplo también ofrece Ajustes.
+La pantalla inicial tiene una tarjeta por módulo y **Ajustes de la aplicación** solo en esta página.
+**Demos de verificación de código** abre Demo de estados, Demo de entrada simple y Resumen del destinatario.
+**Demos de Demo Common** abre Tarjeta de acción, Contenido y encabezados, y Estado vacío.
+Elegir una demo abre el ejemplo directamente. Atrás de la cabecera y del sistema regresan un nivel
+cada vez y conservan la posición de cada lista. Las subpáginas tienen una barra con Atrás;
+los controles de estado permanecen fijos abajo en Demo de estados.
 
 | Demostración | Componentes e interacción |
 | --- | --- |
-| Verificación de código | `CodeVerificationCard`; escribir/pegar, simular un error con Verificar, recorrer Listo/Error/Ocupado/Deshabilitado o Restablecer |
-| Entrada de código | `OneTimeCodeField`; pegado explícito, selección, edición y Restablecer |
+| Demo de estados | `CodeVerificationCard`; escribir/pegar, simular un error con Verificar, recorrer Listo/Error/Ocupado/Deshabilitado o Restablecer |
+| Demo de entrada simple | `OneTimeCodeField`; pegado explícito, selección, edición y Restablecer |
 | Tarjeta de acción | `ActionCard`; alternar la etiqueta mediante su callback |
 | Contenido y encabezados | `ContentCard` con `SectionHeading` y texto de ejemplo |
 | Resumen del destinatario | `VerificationRecipientRow` con dirección sintética y estado proporcionado por el host |
 | Estado vacío | `CatalogScreen.showEmptyState` y `EmptyStateCard` |
 
-`CatalogScreen` proporciona el diseño de la lista y los ejemplos. La navegación y el estado
+`CatalogScreen` proporciona la pantalla de módulos; las subpáginas usan estructuras propias del ejemplo. La navegación y el estado
 pertenecen solo a la aplicación de ejemplo. Girar el dispositivo conserva el ejemplo seleccionado
 y su estado; salir y volver a abrirlo empieza de nuevo. La verificación es local y no envía correo.
 Los textos están disponibles en inglés y español. No hace falta publicar la biblioteca para ejecutar
